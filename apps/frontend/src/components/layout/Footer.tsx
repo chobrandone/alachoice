@@ -18,9 +18,9 @@ export function Footer() {
   const quickLinks = [
     { to: '/about', label: t('nav.about') },
     { to: '/services', label: t('nav.services') },
+    { to: '/our-work', label: t('nav.ourWork') },
     { to: '/ata', label: t('nav.ata') },
-    { to: '/events', label: t('nav.events') },
-    { to: '/news', label: t('nav.news') },
+    { to: '/news', label: t('nav.insights') },
     { to: '/contact', label: t('nav.contact') },
   ];
 
@@ -66,21 +66,6 @@ export function Footer() {
           </h3>
           <div className="mt-4 space-y-5 text-sm">
             <div>
-              <p className="font-semibold text-white">{tr('U.S. Office', 'Bureau États-Unis')}</p>
-              <p className="mt-1 flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ala-cta" />
-                <span>{tr('Address coming soon', 'Adresse à venir')}</span>
-              </p>
-              {contact.phone_us && (
-                <p className="mt-1 flex items-start gap-2">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-ala-cta" />
-                  <a href={`tel:${contact.phone_us}`} className="hover:text-white">
-                    {contact.phone_us}
-                  </a>
-                </p>
-              )}
-            </div>
-            <div>
               <p className="font-semibold text-white">{tr('Douala Office', 'Bureau Douala')}</p>
               <p className="mt-1 flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ala-cta" />
@@ -89,12 +74,23 @@ export function Footer() {
               {contact.phone_cm && (
                 <p className="mt-1 flex items-start gap-2">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-ala-cta" />
-                  <a href={`tel:${contact.phone_cm}`} className="hover:text-white">
+                  <a href={`tel:${contact.phone_cm.replace(/[^+\d]/g, '')}`} className="hover:text-white">
                     {contact.phone_cm}
                   </a>
                 </p>
               )}
             </div>
+            {contact.phone_us && (
+              <div>
+                <p className="font-semibold text-white">{tr('U.S. clients', 'Clients aux États-Unis')}</p>
+                <p className="mt-1 flex items-start gap-2">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-ala-cta" />
+                  <a href={`tel:${contact.phone_us.replace(/[^+\d]/g, '')}`} className="hover:text-white">
+                    {contact.phone_us}
+                  </a>
+                </p>
+              </div>
+            )}
             <p className="flex items-start gap-2">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-ala-cta" />
               <a href={`mailto:${contact.email ?? 'contacts@alachoice.com'}`} className="hover:text-white">

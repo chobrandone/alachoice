@@ -30,15 +30,15 @@ describe('GET /sitemap.xml', () => {
     expect(res.status).toBe(200);
     expect(res.headers['content-type']).toContain('xml');
     expect(res.text).toContain('<?xml version="1.0" encoding="UTF-8"?>');
-    // Static top-level route
-    expect(res.text).toContain('<loc>https://alachoice.com/</loc>');
+    // Static top-level route (canonical www host, never the Vercel deployment host)
+    expect(res.text).toContain('<loc>https://www.alachoice.com/</loc>');
     // Dynamic detail pages from published content
-    expect(res.text).toContain('<loc>https://alachoice.com/services/business-development</loc>');
+    expect(res.text).toContain('<loc>https://www.alachoice.com/services/business-development</loc>');
     expect(res.text).toContain(
-      '<loc>https://alachoice.com/events/us-africa-business-summit-2026</loc>',
+      '<loc>https://www.alachoice.com/events/us-africa-business-summit-2026</loc>',
     );
     // Custom page included…
-    expect(res.text).toContain('<loc>https://alachoice.com/privacy</loc>');
+    expect(res.text).toContain('<loc>https://www.alachoice.com/privacy</loc>');
   });
 
   it('does not duplicate a page that already exists as a static route', async () => {

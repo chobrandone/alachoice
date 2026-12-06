@@ -20,10 +20,13 @@ export default function About() {
 
   return (
     <>
-      <Seo title="About Us" description="Our mission, story, and leadership team." />
+      <Seo
+        title="About"
+        description="Founded in 2024, American Liaison in Africa is a bilingual business services and advisory firm in Douala, Cameroon."
+      />
       <PageHero
-        eyebrow="About Us"
-        title={localized(page, 'title') || 'Bridging two continents with integrity'}
+        eyebrow="About ALA"
+        title={localized(page, 'title') || 'A bilingual business services firm in Douala'}
         intro={localized(page, 'seo_description') || undefined}
         image={page?.hero_image_url || aboutAfrica}
       />
@@ -32,7 +35,7 @@ export default function About() {
       <Section>
         <Container className="grid items-center gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <SectionHeading eyebrow="Who we are" title="Mission & Vision" />
+            <SectionHeading eyebrow="Who we are" title="About ALA" />
             <div className="prose-ala mt-6">
               {page?.body_en ? (
                 <div dangerouslySetInnerHTML={{ __html: localized(page, 'body') }} />

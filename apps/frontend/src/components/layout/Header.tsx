@@ -37,9 +37,9 @@ export function Header() {
     { to: '/', label: t('nav.home') },
     { to: '/about', label: t('nav.about') },
     { to: '/services', label: t('nav.services'), hasDropdown: true },
-    { to: '/ata', label: t('nav.ata') },
-    { to: '/events', label: t('nav.events') },
-    { to: '/news', label: t('nav.news') },
+    { to: '/our-work', label: t('nav.ourWork') },
+    { to: '/ata', label: t('nav.ataShort') },
+    { to: '/news', label: t('nav.insights') },
     { to: '/contact', label: t('nav.contact') },
   ];
 
@@ -60,8 +60,13 @@ export function Header() {
                 <Mail className="h-3.5 w-3.5" /> {contact.email}
               </a>
             )}
+            {contact.phone_cm && (
+              <a href={`tel:${contact.phone_cm.replace(/[^+\d]/g, '')}`} className="flex items-center gap-1.5 hover:text-white">
+                <Phone className="h-3.5 w-3.5" /> {contact.phone_cm}
+              </a>
+            )}
             {contact.phone_us && (
-              <a href={`tel:${contact.phone_us}`} className="flex items-center gap-1.5 hover:text-white">
+              <a href={`tel:${contact.phone_us.replace(/[^+\d]/g, '')}`} className="hidden items-center gap-1.5 hover:text-white xl:flex">
                 <Phone className="h-3.5 w-3.5" /> {contact.phone_us}
               </a>
             )}

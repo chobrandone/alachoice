@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /portal
 
-Sitemap: https://alachoice.com/sitemap.xml
+Sitemap: https://www.alachoice.com/sitemap.xml

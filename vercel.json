@@ -4,6 +4,14 @@
   "buildCommand": "npm run build --workspace @ala/types && npm run build --workspace @ala/backend && npm install --workspace @ala/frontend --include=dev && npm run build --workspace @ala/frontend",
   "outputDirectory": "apps/frontend/dist",
   "framework": null,
+  "redirects": [
+    { "source": "/about-us", "destination": "/about", "permanent": true },
+    { "source": "/about-us/:path*", "destination": "/about", "permanent": true },
+    { "source": "/event-management", "destination": "/services", "permanent": true },
+    { "source": "/event-management/:path*", "destination": "/services", "permanent": true },
+    { "source": "/contact-us", "destination": "/contact", "permanent": true },
+    { "source": "/our-services", "destination": "/services", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
     { "source": "/sitemap.xml", "destination": "/api" },

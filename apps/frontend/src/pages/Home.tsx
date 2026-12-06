@@ -5,7 +5,6 @@ import { Seo } from '@/components/Seo';
 import { Container, Section, SectionHeading, Eyebrow } from '@/components/ui/primitives';
 import { Button } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
-import { CountUp } from '@/components/ui/CountUp';
 import { Accordion } from '@/components/ui/Accordion';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Hero } from '@/components/content/Hero';
@@ -15,7 +14,6 @@ import { TestimonialCard } from '@/components/content/TestimonialCard';
 import { InquiryForm } from '@/components/forms/InquiryForm';
 import {
   useServices,
-  useStatistics,
   useMethodology,
   useFaqs,
   useTestimonials,
@@ -29,7 +27,6 @@ export default function Home() {
   const { t } = useTranslation();
   const localized = useLocalized();
   const { data: services, isLoading: servicesLoading } = useServices();
-  const { data: stats } = useStatistics();
   const { data: pillars } = useMethodology();
   const { data: faqs } = useFaqs();
   const { data: testimonials } = useTestimonials();
@@ -63,26 +60,14 @@ export default function Home() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="absolute -bottom-6 -right-6 rounded-card bg-ala-navy px-6 py-5 text-white shadow-soft-lg">
-                <p className="font-heading text-3xl font-bold text-ala-gold">98%</p>
-                <p className="text-sm text-white/80">Client success rate</p>
-              </div>
             </div>
           </Reveal>
           <Reveal className="lg:col-span-7" delay={0.1}>
-            <Eyebrow>About Us</Eyebrow>
-            <h2 className="text-h2">
-              We are business consultants dedicated to driving your success
-            </h2>
-            <p className="mt-5 text-body text-ala-grey-500">
-              At American Liaison in Africa (ALA), our mission is simple yet powerful: to bridge the
-              gap between Cameroon and the United States through strategic consulting, cross-border
-              collaboration, and impactful development initiatives. We are your trusted partner in
-              navigating international opportunities with confidence, clarity, and cultural
-              intelligence.
-            </p>
+            <Eyebrow>{t('home.aboutEyebrow')}</Eyebrow>
+            <h2 className="text-h2">{t('home.aboutTitle')}</h2>
+            <p className="mt-5 text-body text-ala-grey-500">{t('home.aboutLead')}</p>
             <ul className="mt-6 space-y-3">
-              {['Business development', 'Investment advisory', 'International trade'].map((item) => (
+              {[t('home.aboutBullet1'), t('home.aboutBullet2'), t('home.aboutBullet3')].map((item) => (
                 <li key={item} className="flex items-center gap-3 text-ala-navy">
                   <CheckCircle2 className="h-5 w-5 text-ala-red" />
                   {item}
@@ -90,7 +75,7 @@ export default function Home() {
               ))}
             </ul>
             <Button asChild className="mt-8">
-              <Link to="/about">{t('nav.knowMore')}</Link>
+              <Link to="/about">{t('nav.aboutAla')}</Link>
             </Button>
           </Reveal>
         </Container>
@@ -101,12 +86,12 @@ export default function Home() {
         <Container>
           <SectionHeading
             align="center"
-            eyebrow="Consulting Solutions"
-            title="We've got your business covered"
+            eyebrow={t('home.servicesEyebrow')}
+            title={t('home.servicesTitle')}
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {servicesLoading
-              ? Array.from({ length: 6 }).map((_, i) => (
+              ? Array.from({ length: 8 }).map((_, i) => (
                   <Skeleton key={i} className="h-56 rounded-card" />
                 ))
               : (services ?? []).map((s, i) => (
@@ -122,13 +107,9 @@ export default function Home() {
       <Section tone="navy">
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
-            <Eyebrow className="text-ala-gold">Our methodology for delivering solutions</Eyebrow>
-            <h2 className="text-h2 text-white">Strategic Excellence, Proven Results</h2>
-            <p className="mt-5 text-white/75">
-              At American Liaison in Africa, we blend strategic insight with local expertise to
-              deliver tailored, sustainable outcomes — through deep stakeholder engagement,
-              data-driven planning, and agile implementation aligned with your goals.
-            </p>
+            <Eyebrow className="text-ala-gold">{t('home.methodologyEyebrow')}</Eyebrow>
+            <h2 className="text-h2 text-white">{t('home.methodologyTitle')}</h2>
+            <p className="mt-5 text-white/75">{t('home.methodologyLead')}</p>
           </div>
           <div className="space-y-8">
             {(pillars ?? []).map((p, i) => (
@@ -148,41 +129,15 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* Statistics band */}
-      {stats && stats.length > 0 && (
-        <Section className="py-16 md:py-20">
-          <Container>
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {stats.map((s) => (
-                <div key={s.id} className="text-center">
-                  <p className="font-heading text-4xl font-bold text-ala-navy md:text-5xl">
-                    <span className="text-ala-gold">
-                      <CountUp value={Number(s.value)} suffix={s.suffix} />
-                    </span>
-                  </p>
-                  <p className="mt-2 text-sm font-medium text-ala-grey-500">{localized(s, 'label')}</p>
-                </div>
-              ))}
-            </div>
-          </Container>
-        </Section>
-      )}
-
       {/* CTA band */}
       <Section className="bg-navy-gradient py-20 text-white">
         <Container className="flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
           <div className="max-w-2xl">
-            <h2 className="text-h2 text-white">
-              Let's Build Together. Schedule a free consultation today
-            </h2>
-            <p className="mt-3 text-white/80">
-              Whether you're a U.S. company exploring African markets or a Cameroonian entrepreneur
-              seeking American partnerships — ALA is your gateway to growth, influence, and
-              opportunity.
-            </p>
+            <h2 className="text-h2 text-white">{t('home.ctaTitle')}</h2>
+            <p className="mt-3 text-white/80">{t('home.ctaLead')}</p>
           </div>
           <Button asChild size="lg">
-            <Link to="/contact">Get a Quotation</Link>
+            <Link to="/contact">{t('home.ctaButton')}</Link>
           </Button>
         </Container>
       </Section>
@@ -193,8 +148,8 @@ export default function Home() {
           <Container>
             <SectionHeading
               align="center"
-              eyebrow="They Trust Us"
-              title="Trusted by clients across two continents"
+              eyebrow={t('home.testimonialsEyebrow')}
+              title={t('home.testimonialsTitle')}
             />
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {testimonials.slice(0, 3).map((tst, i) => (
@@ -205,7 +160,7 @@ export default function Home() {
             </div>
             <div className="mt-10 text-center">
               <Button asChild variant="outline-navy">
-                <Link to="/testimonials">Read more success stories</Link>
+                <Link to="/our-work">{t('home.testimonialsCta')}</Link>
               </Button>
             </div>
           </Container>
@@ -217,9 +172,9 @@ export default function Home() {
         <Section>
           <Container>
             <div className="flex items-end justify-between gap-4">
-              <SectionHeading eyebrow="Our Knowledge" title="Stay updated with our consulting services" />
+              <SectionHeading eyebrow={t('home.insightsEyebrow')} title={t('home.insightsTitle')} />
               <Link to="/news" className="hidden shrink-0 text-sm font-semibold text-ala-red hover:underline sm:block">
-                View all news →
+                {t('home.insightsViewAll')}
               </Link>
             </div>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

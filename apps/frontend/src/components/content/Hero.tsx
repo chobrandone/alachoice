@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Container } from '@/components/ui/primitives';
 import { Button } from '@/components/ui/Button';
@@ -9,6 +10,7 @@ import heroBridge from '@/assets/hero-bridge.jpg';
 
 export function Hero() {
   const localized = useLocalized();
+  const { t } = useTranslation();
   const { data: slides } = useHeroSlides();
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
@@ -16,12 +18,8 @@ export function Hero() {
   const list = slides ?? [];
   const count = list.length;
 
-  useEffect(() => {
-    if (count <= 1 || reduce) return;
-    const id = setInterval(() => setIndex((i) => (i + 1) % count), 6000);
-    return () => clearInterval(id);
-  }, [count, reduce]);
-
+  // No auto-rotation: the hero shows a single, authentic ALA image. If more than
+  // one slide is published, visitors can switch manually via the tabs below.
   const slide = list[index];
 
   return (
@@ -53,24 +51,24 @@ export function Hero() {
           className="max-w-3xl"
         >
           <p className="eyebrow text-ala-gold">
-            {localized(slide, 'eyebrow') || 'Welcome to ALA'}
+            {localized(slide, 'eyebrow') || 'American Liaison in Africa'}
           </p>
           <h1 className="mt-4 text-h1 text-white">
-            {localized(slide, 'title') || 'American Liaison in Africa'}
+            {localized(slide, 'title') || 'Business Services for Cameroon and International Markets'}
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-white/85">
             {localized(slide, 'subtitle') ||
-              'Bridging Cameroon, Africa, and the United States through trusted business consultancy — investment, trade, and diplomacy done right.'}
+              'A bilingual business services and advisory firm in Douala — events, communications, market entry, trade, matchmaking, investment, mobility and training.'}
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Button asChild size="lg">
-              <Link to={slide?.cta_primary_url || '/about'}>
-                {slide?.cta_primary_label || 'Know More'}
+              <Link to={slide?.cta_primary_url || '/contact'}>
+                {slide?.cta_primary_label || t('common.discussProject')}
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link to={slide?.cta_secondary_url || '/contact'}>
-                {slide?.cta_secondary_label || 'Contact Us'}
+              <Link to={slide?.cta_secondary_url || '/our-work'}>
+                {slide?.cta_secondary_label || t('common.seeOurWork')}
               </Link>
             </Button>
           </div>

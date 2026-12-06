@@ -71,7 +71,7 @@ export default function ServiceDetail() {
         <Container className="max-w-2xl">
           <h2 className="text-h2">{t('home.inquiryTitle')}</h2>
           <div className="mt-8">
-            <InquiryForm variant="onGrey" />
+            <InquiryForm variant="onGrey" defaultServiceId={service.id} />
           </div>
         </Container>
       </Section>

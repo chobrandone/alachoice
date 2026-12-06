@@ -149,18 +149,21 @@ export default function B2BPlatform() {
         <Container className="relative z-10 pb-20 md:pb-28">
           <Reveal>
             <p className="eyebrow text-ala-gold">{t('ALA B2B Trade Platform', 'Plateforme commerciale B2B d’ALA')}</p>
+            <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-ala-gold/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ala-gold ring-1 ring-ala-gold/30">
+              {t('In development · Launching 2027', 'En développement · Lancement 2027')}
+            </span>
             <h1 className="mt-4 max-w-4xl text-h1 text-white">
-              {t('Where African suppliers meet global buyers', 'Là où les fournisseurs africains rencontrent les acheteurs mondiaux')}
+              {t('Where African suppliers will meet global buyers', 'Là où les fournisseurs africains rencontreront les acheteurs mondiaux')}
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-white/85">
               {t(
-                'The digital extension of the Africa Trade Accelerator — connecting export-ready African businesses with verified international buyers, and supporting every deal from introduction to delivery.',
-                'Le prolongement digital de l’Africa Trade Accelerator — connecter les entreprises africaines prêtes à l’export avec des acheteurs internationaux vérifiés, et accompagner chaque transaction de l’introduction à la livraison.',
+                'An upcoming digital extension of the Africa Trade Accelerator — designed to connect export-ready African businesses with verified international buyers, and to support every deal from introduction to delivery. Planned for 2027.',
+                'Un futur prolongement digital de l’Africa Trade Accelerator — conçu pour connecter les entreprises africaines prêtes à l’export avec des acheteurs internationaux vérifiés, et accompagner chaque transaction de l’introduction à la livraison. Prévu pour 2027.',
               )}
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Button asChild size="lg">
-                <Link to="/contact">{t('Request access', 'Demander un accès')}</Link>
+                <Link to="/contact">{t('Join the waitlist', 'Rejoindre la liste d’attente')}</Link>
               </Button>
               <Button asChild size="lg" variant="outline">
                 <Link to="/ata">{t('About the Accelerator', 'À propos de l’Accélérateur')}</Link>
@@ -168,9 +171,9 @@ export default function B2BPlatform() {
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-white/70">
               {[
-                t('Verified suppliers', 'Fournisseurs vérifiés'),
-                t('Vetted buyers', 'Acheteurs vérifiés'),
-                t('Trade-ready deals', 'Transactions prêtes'),
+                t('Verified suppliers (planned)', 'Fournisseurs vérifiés (prévu)'),
+                t('Vetted buyers (planned)', 'Acheteurs vérifiés (prévu)'),
+                t('Trade-ready deals (planned)', 'Transactions prêtes (prévu)'),
               ].map((x) => (
                 <span key={x} className="inline-flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-ala-gold" /> {x}
@@ -247,7 +250,7 @@ export default function B2BPlatform() {
         <Container>
           <SectionHeading
             align="center"
-            eyebrow={t('What you get', 'Ce que vous obtenez')}
+            eyebrow={t('Planned features', 'Fonctionnalités prévues')}
             title={t('A platform backed by real support', 'Une plateforme soutenue par un accompagnement réel')}
             className="mb-12"
           />
@@ -272,18 +275,18 @@ export default function B2BPlatform() {
         <Container className="text-center">
           <Reveal>
             <h2 className="mx-auto max-w-2xl text-h2 text-white">
-              {t('Ready to trade across borders?', 'Prêt à commercer au-delà des frontières ?')}
+              {t('Be first on the platform', 'Soyez parmi les premiers sur la plateforme')}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-white/80">
               {t(
-                'Request access to the ALA B2B Trade Platform and let us connect you with the right partners.',
-                'Demandez l’accès à la plateforme commerciale B2B d’ALA et laissez-nous vous connecter aux bons partenaires.',
+                'Join the waitlist for the ALA B2B Trade Platform and we’ll notify you ahead of the 2027 launch — pilot opportunities included.',
+                'Rejoignez la liste d’attente de la plateforme commerciale B2B d’ALA et nous vous préviendrons avant le lancement en 2027 — opportunités pilotes incluses.',
               )}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Button asChild size="lg">
                 <Link to="/contact">
-                  {t('Request access', 'Demander un accès')}
+                  {t('Join the waitlist', 'Rejoindre la liste d’attente')}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>

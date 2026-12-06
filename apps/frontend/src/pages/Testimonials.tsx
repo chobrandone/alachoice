@@ -78,8 +78,8 @@ export default function Testimonials() {
       </Section>
       <LeadCTA
         title="Become our next success story"
-        subtitle="Join thousands who've trusted ALA with their journey."
-        applyLabel="Start Your Journey"
+        subtitle="Tell us about your project and we'll show you how ALA can help."
+        applyLabel="Discuss Your Project"
       />
     </>
   );

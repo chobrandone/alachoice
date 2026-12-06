@@ -18,10 +18,16 @@ export default function Ata() {
 
   return (
     <>
-      <Seo title="ATA" description={localized(page, 'seo_description') || 'The ATA programme.'} />
+      <Seo
+        title="Africa Trade Accelerator"
+        description={
+          localized(page, 'seo_description') ||
+          'Export readiness and market access for African companies — ALA’s flagship program.'
+        }
+      />
       <PageHero
-        eyebrow="Programme"
-        title={localized(page, 'title') || 'ATA'}
+        eyebrow="Program"
+        title={localized(page, 'title') || 'Africa Trade Accelerator'}
         intro={localized(page, 'seo_description') || undefined}
         image={page?.hero_image_url}
       />
@@ -37,13 +43,13 @@ export default function Ata() {
           )}
           <div className="mt-10 flex flex-wrap gap-4">
             <Button asChild size="lg">
-              <Link to="/b2b-platform">
-                {tr('Enter the B2B Trade Platform', 'Accéder à la plateforme commerciale B2B')}
+              <Link to="/contact">
+                {tr('Register interest', 'Manifester votre intérêt')}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline-navy">
-              <Link to="/contact">{tr('Join the programme', 'Rejoindre le programme')}</Link>
+              <Link to="/contact">{tr('Talk to us about sponsorship', 'Parlons de parrainage')}</Link>
             </Button>
           </div>
         </Container>
@@ -57,19 +63,19 @@ export default function Ata() {
               {tr('From readiness to real deals', 'De la préparation aux transactions réelles')}
             </p>
             <h2 className="mt-3 text-h2 text-white">
-              {tr('Continue on the B2B Trade Platform', 'Continuez sur la plateforme commerciale B2B')}
+              {tr('A B2B Trade Platform is coming in 2027', 'Une plateforme commerciale B2B arrive en 2027')}
             </h2>
             <p className="mt-4 max-w-2xl text-lg text-white/80">
               {tr(
-                'Once you are export-ready, the ALA B2B Trade Platform connects you with verified international buyers — and supports every deal from introduction to delivery.',
-                'Une fois prêt à l’export, la plateforme commerciale B2B d’ALA vous connecte avec des acheteurs internationaux vérifiés — et accompagne chaque transaction de l’introduction à la livraison.',
+                'Once you are export-ready, the upcoming ALA B2B Trade Platform will connect you with verified international buyers and support every deal from introduction to delivery. Join the waitlist to get early access.',
+                'Une fois prêt à l’export, la future plateforme commerciale B2B d’ALA vous connectera avec des acheteurs internationaux vérifiés et accompagnera chaque transaction de l’introduction à la livraison. Rejoignez la liste d’attente pour un accès anticipé.',
               )}
             </p>
           </div>
           <div className="lg:col-span-4 lg:text-right">
             <Button asChild size="lg">
               <Link to="/b2b-platform">
-                {tr('Open the platform', 'Ouvrir la plateforme')}
+                {tr('Join the waitlist', 'Rejoindre la liste d’attente')}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>

@@ -17,12 +17,27 @@ interface UrlEntry {
   priority?: string;
 }
 
+// The single canonical host for the public site. The sitemap must only list
+// www.alachoice.com URLs — never the Vercel deployment host — so we derive the
+// base from this rather than from SITE_URL (which may point at *.vercel.app).
+const CANONICAL_HOST = 'www.alachoice.com';
+
+/** Canonical https base, forced to www.alachoice.com unless SITE_URL already
+ * names an alachoice.com host (then we normalise it to www). */
+function canonicalBase(): string {
+  const envUrl = (env.SITE_URL || '').replace(/\/$/, '');
+  if (/^https?:\/\/[^/]*alachoice\.com/i.test(envUrl)) return `https://${CANONICAL_HOST}`;
+  return `https://${CANONICAL_HOST}`;
+}
+
 const STATIC_ROUTES: UrlEntry[] = [
   { loc: '/', changefreq: 'weekly', priority: '1.0' },
   { loc: '/about', changefreq: 'monthly', priority: '0.8' },
   { loc: '/services', changefreq: 'monthly', priority: '0.8' },
+  { loc: '/our-work', changefreq: 'monthly', priority: '0.7' },
   { loc: '/ata', changefreq: 'monthly', priority: '0.7' },
   { loc: '/events', changefreq: 'weekly', priority: '0.7' },
+  { loc: '/news', changefreq: 'weekly', priority: '0.6' },
   { loc: '/contact', changefreq: 'yearly', priority: '0.5' },
 ];
 
@@ -48,7 +63,7 @@ function toXml(base: string, entries: UrlEntry[]): string {
 sitemapRouter.get(
   '/sitemap.xml',
   asyncHandler(async (_req, res) => {
-    const base = env.SITE_URL.replace(/\/$/, '');
+    const base = canonicalBase();
     const entries: UrlEntry[] = [...STATIC_ROUTES];
 
     // Detail pages from published, slugged content. Failures degrade to the

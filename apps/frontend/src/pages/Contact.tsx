@@ -34,28 +34,18 @@ export default function Contact() {
           <div>
             <div className="rounded-card bg-ala-grey-50 p-8">
               <ul className="space-y-5">
-                <ContactRow icon={<MapPin />} label={t('footer.headOffice')}>
+                <ContactRow icon={<MapPin />} label={t('contact.address')}>
                   {contact.address ?? 'Bonaberi, Douala, Cameroon'}
                 </ContactRow>
-                <ContactRow icon={<Phone />} label={t('forms.phone')}>
-                  {contact.phone_us && (
-                    <a href={`tel:${contact.phone_us}`} className="block hover:text-ala-navy">
-                      {contact.phone_us}
-                    </a>
-                  )}
-                  {contact.phone_cm && (
-                    <a href={`tel:${contact.phone_cm}`} className="block hover:text-ala-navy">
-                      {contact.phone_cm}
-                    </a>
-                  )}
-                  {!contact.phone_us && !contact.phone_cm && (
-                    <>
-                      <span className="block">+1 945 276 7857</span>
-                      <span className="block">+237 676 936 019</span>
-                    </>
-                  )}
+                <ContactRow icon={<Phone />} label={t('contact.phone')}>
+                  <a href={`tel:${(contact.phone_cm ?? '+237 676 936 019').replace(/[^+\d]/g, '')}`} className="block hover:text-ala-navy">
+                    {contact.phone_cm ?? '+237 676 936 019'}
+                  </a>
+                  <a href={`tel:${(contact.phone_us ?? '+1 945 276 7857').replace(/[^+\d]/g, '')}`} className="block hover:text-ala-navy">
+                    {contact.phone_us ?? '+1 945 276 7857'}
+                  </a>
                 </ContactRow>
-                <ContactRow icon={<Mail />} label={t('forms.email')}>
+                <ContactRow icon={<Mail />} label={t('contact.email')}>
                   <a
                     href={`mailto:${contact.email ?? 'contacts@alachoice.com'}`}
                     className="hover:text-ala-navy"
@@ -63,8 +53,8 @@ export default function Contact() {
                     {contact.email ?? 'contacts@alachoice.com'}
                   </a>
                 </ContactRow>
-                <ContactRow icon={<Clock />} label={t('footer.hours')}>
-                  {contact.hours ?? 'Mon–Fri 08:00–22:00'}
+                <ContactRow icon={<Clock />} label={t('contact.hours')}>
+                  {contact.hours ?? 'Mon–Fri 08:00–18:00 (WAT)'}
                 </ContactRow>
               </ul>
               <div className="mt-6 border-t border-ala-grey-200 pt-6">

@@ -8,6 +8,8 @@ const About = lazy(() => import('@/pages/About'));
 const Services = lazy(() => import('@/pages/Services'));
 const ServiceDetail = lazy(() => import('@/pages/ServiceDetail'));
 const Ata = lazy(() => import('@/pages/Ata'));
+const OurWork = lazy(() => import('@/pages/OurWork'));
+const Privacy = lazy(() => import('@/pages/Privacy'));
 const B2BPlatform = lazy(() => import('@/pages/B2BPlatform'));
 const Events = lazy(() => import('@/pages/Events'));
 const EventDetail = lazy(() => import('@/pages/EventDetail'));
@@ -44,6 +46,8 @@ export default function App() {
           <Route path="services" element={<Services />} />
           <Route path="services/:slug" element={<ServiceDetail />} />
           <Route path="ata" element={<Ata />} />
+          <Route path="our-work" element={<OurWork />} />
+          <Route path="privacy" element={<Privacy />} />
           <Route path="b2b-platform" element={<B2BPlatform />} />
           <Route path="events" element={<Events />} />
           <Route path="events/:slug" element={<EventDetail />} />

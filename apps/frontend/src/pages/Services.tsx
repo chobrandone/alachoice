@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Seo } from '@/components/Seo';
 import { Container, Section } from '@/components/ui/primitives';
 import { Reveal } from '@/components/ui/Reveal';
@@ -7,21 +8,25 @@ import { ServiceCard } from '@/components/content/ServiceCard';
 import { useServices } from '@/lib/queries';
 
 export default function Services() {
+  const { t } = useTranslation();
   const { data: services, isLoading } = useServices();
 
   return (
     <>
-      <Seo title="Services" description="Mobility, trade, AI, and academy — the four ALA pillars bridging Africa and the United States." />
+      <Seo
+        title="Business Services & Advisory in Cameroon"
+        description="ALA offers eight service areas — corporate events, strategic communications, market entry, trade advisory, matchmaking, investment, mobility and training — in Douala, Cameroon."
+      />
       <PageHero
-        eyebrow="Services"
-        title="Four pillars, one bridge across the Atlantic"
-        intro="Mobility, trade, AI, and training — end-to-end solutions moving people, products, and know-how between Africa and the United States."
+        eyebrow={t('nav.services')}
+        title={t('servicesPage.title')}
+        intro={t('servicesPage.intro')}
       />
       <Section tone="grey">
         <Container>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {isLoading
-              ? Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-56 rounded-card" />)
+              ? Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-56 rounded-card" />)
               : (services ?? []).map((s, i) => (
                   <Reveal key={s.id} delay={i * 0.06}>
                     <ServiceCard service={s} />
