@@ -4,6 +4,7 @@ import { MapPin, Mail, Phone } from 'lucide-react';
 import { Container } from '@/components/ui/primitives';
 import { Socials } from './Socials';
 import { NewsletterForm } from '@/components/forms/NewsletterForm';
+import { SantaHat } from '@/components/SantaHat';
 import { useSiteSettings } from '@/lib/queries';
 import alaLogo from '@/assets/ala-Logo.jpg';
 
@@ -29,12 +30,13 @@ export function Footer() {
       <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         {/* Brand */}
         <div>
-          <Link to="/" className="inline-flex" aria-label="American Liaison in Africa — home">
+          <Link to="/" className="relative inline-flex" aria-label="American Liaison in Africa — home">
             <img
               src={alaLogo}
               alt="American Liaison in Africa"
               className="h-12 w-auto rounded-md bg-white p-1.5"
             />
+            <SantaHat className="-left-1.5 -top-4 w-8" />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed">
             {(settings?.brand?.blurb as string) ??

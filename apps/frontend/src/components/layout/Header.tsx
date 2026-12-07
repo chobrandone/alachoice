@@ -7,6 +7,7 @@ import { Container } from '@/components/ui/primitives';
 import { Button } from '@/components/ui/Button';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Socials } from './Socials';
+import { SantaHat } from '@/components/SantaHat';
 import { useServices, useSiteSettings } from '@/lib/queries';
 import { useLocalized } from '@/lib/i18nField';
 import { cn } from '@/lib/cn';
@@ -80,12 +81,13 @@ export function Header() {
 
       {/* Main bar */}
       <Container className="flex h-16 items-center justify-between gap-6 md:h-20">
-        <Link to="/" className="flex items-center" aria-label="American Liaison in Africa — home">
+        <Link to="/" className="relative flex items-center" aria-label="American Liaison in Africa — home">
           <img
             src={alaLogo}
             alt="American Liaison in Africa"
             className="h-11 w-auto rounded-md bg-white p-1.5 md:h-14"
           />
+          <SantaHat className="-left-1.5 -top-4 w-7 md:-top-5 md:w-9" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
