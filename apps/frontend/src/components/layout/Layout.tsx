@@ -5,6 +5,7 @@ import { ScrollToTop } from '@/components/ScrollToTop';
 import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { PopupManager } from '@/components/PopupManager';
 import { FloatingContact } from '@/components/FloatingContact';
+import { Snowfall } from '@/components/Snowfall';
 
 /** Public site shell: announcement bar, fixed header, routed content, footer, popups. */
 export function Layout() {
@@ -26,6 +27,7 @@ export function Layout() {
       <Footer />
       <PopupManager />
       <FloatingContact />
+      <Snowfall />
     </div>
   );
 }

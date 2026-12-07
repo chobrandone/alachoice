@@ -74,3 +74,30 @@
   .prose-ala ol { @apply mb-4 list-decimal pl-6 space-y-2; }
   .prose-ala a { @apply text-ala-red underline underline-offset-2; }
 }
+
+/* ── Festive snowfall (Snowfall.tsx) — subtle, seasonal, reduced-motion safe ── */
+@keyframes ala-snow-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), 112vh, 0);
+  }
+}
+.ala-snowflake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.85);
+  animation-name: ala-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ala-snowflake {
+    display: none;
+    animation: none;
+  }
+}

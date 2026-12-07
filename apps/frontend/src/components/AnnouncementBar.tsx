@@ -3,6 +3,7 @@ import { X, ArrowRight } from 'lucide-react';
 import { useAnnouncements } from '@/lib/queries';
 import { useLocalized } from '@/lib/i18nField';
 import { cn } from '@/lib/cn';
+import { seasonalAnnouncement, ANNOUNCEMENT_DISMISS_EVENT } from '@/lib/seasonal';
 import type { Announcement, AnnouncementStyle } from '@ala/types';
 
 const DISMISS_KEY = 'ala_dismissed_announcements';
@@ -37,7 +38,12 @@ export function AnnouncementBar() {
   const [dismissed, setDismissed] = useState<string[]>(readDismissed);
   const [index, setIndex] = useState(0);
 
-  const active = (data ?? [])
+  // Append the auto-scheduled seasonal greeting (Dec 1 – Jan 6) to any
+  // admin-managed announcements, so it participates in the same bar + rotation.
+  const seasonal = seasonalAnnouncement();
+  const all = seasonal ? [...(data ?? []), seasonal] : data ?? [];
+
+  const active = all
     .filter(withinWindow)
     .filter((a) => !dismissed.includes(a.id))
     .sort((x, y) => x.sort_order - y.sort_order);
@@ -67,6 +73,8 @@ export function AnnouncementBar() {
     setDismissed(next);
     localStorage.setItem(DISMISS_KEY, JSON.stringify(next));
     setIndex(0);
+    // Let the snowfall stop in the same session when the greeting is dismissed.
+    window.dispatchEvent(new CustomEvent(ANNOUNCEMENT_DISMISS_EVENT, { detail: id }));
   };
 
   const message = localized(current, 'message');
