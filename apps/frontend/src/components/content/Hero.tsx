@@ -6,7 +6,10 @@ import { Container } from '@/components/ui/primitives';
 import { Button } from '@/components/ui/Button';
 import { useHeroSlides } from '@/lib/queries';
 import { useLocalized } from '@/lib/i18nField';
-import heroBridge from '@/assets/hero-bridge.jpg';
+
+// Authentic ALA event photo (ATA Douala 2026), served from /public. Used until a
+// hero slide image is set in the database.
+const DEFAULT_HERO_IMAGE = '/images/ata-douala-2026.jpg';
 
 export function Hero() {
   const localized = useLocalized();
@@ -29,7 +32,7 @@ export function Hero() {
         <motion.div
           key={slide?.id ?? 'default'}
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${slide?.image_url || heroBridge})` }}
+          style={{ backgroundImage: `url(${slide?.image_url || DEFAULT_HERO_IMAGE})` }}
           initial={{ opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}

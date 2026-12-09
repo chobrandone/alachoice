@@ -9,6 +9,7 @@ import { Accordion } from '@/components/ui/Accordion';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Hero } from '@/components/content/Hero';
 import { ServiceCard } from '@/components/content/ServiceCard';
+import { ClientLogos } from '@/components/content/ClientLogos';
 import { NewsCard } from '@/components/content/NewsCard';
 import { TestimonialCard } from '@/components/content/TestimonialCard';
 import { InquiryForm } from '@/components/forms/InquiryForm';
@@ -166,6 +167,9 @@ export default function Home() {
           </Container>
         </Section>
       )}
+
+      {/* Clients & partners */}
+      <ClientLogos />
 
       {/* Latest news */}
       {news && news.length > 0 && (

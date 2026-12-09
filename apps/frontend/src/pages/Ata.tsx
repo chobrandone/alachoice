@@ -29,7 +29,7 @@ export default function Ata() {
         eyebrow="Program"
         title={localized(page, 'title') || 'Africa Trade Accelerator'}
         intro={localized(page, 'seo_description') || undefined}
-        image={page?.hero_image_url}
+        image={page?.hero_image_url || '/images/ata-douala-2026.jpg'}
       />
       <Section>
         <Container className="max-w-5xl">
@@ -37,7 +37,7 @@ export default function Ata() {
             <ServiceBody html={localized(page, 'body')} />
           ) : (
             <p className="text-body text-ala-grey-500">
-              Programme details are being updated. Please check back soon or contact us for more
+              Program details are being updated. Please check back soon or contact us for more
               information.
             </p>
           )}

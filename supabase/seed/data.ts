@@ -84,8 +84,8 @@ export const heroSlides = [
       'American Liaison in Africa (ALA) is a bilingual business services and advisory firm based in Douala, Cameroon. We help businesses and institutions deliver corporate and institutional events, communicate with stakeholders, enter new markets, prepare for international trade, and build business partnerships.',
     subtitle_fr:
       "American Liaison in Africa (ALA) est une agence bilingue de services et de conseil aux entreprises basée à Douala, au Cameroun. Nous aidons entreprises et institutions à organiser des événements corporate et institutionnels, à communiquer avec leurs parties prenantes, à aborder de nouveaux marchés, à se préparer au commerce international et à nouer des partenariats d'affaires.",
-    // TODO: replace with one authentic, rights-cleared ALA event photo.
-    image_url: media('2025/04/Blue-Modern-Business-Conference-Promotion-Newsletter-3.jpg'),
+    // Authentic ALA event photo (ATA Douala 2026), served as a static site asset.
+    image_url: '/images/ata-douala-2026.jpg',
     cta_primary_label: 'Discuss Your Project',
     cta_primary_url: '/contact',
     cta_secondary_label: 'See Our Work',
@@ -453,7 +453,8 @@ export const pages = [
     seo_title: 'Africa Trade Accelerator — Export Readiness in Cameroon',
     seo_description:
       'ALA’s flagship program helping export-oriented African companies gain structured access to international markets, particularly the United States.',
-    hero_image_url: media('2026/03/ata-hero-ZLCgrvN0.jpg'),
+    // Authentic ATA Douala 2026 event photo, served as a static site asset.
+    hero_image_url: '/images/ata-douala-2026.jpg',
     is_published: true,
     body_en:
       '<p>The Africa Trade Accelerator (ATA) is ALA’s flagship program supporting export-oriented African companies — especially in the agri-food sector — to gain structured access to international markets, particularly the United States.</p>' +

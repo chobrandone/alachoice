@@ -3,6 +3,7 @@ import { Container, Section, SectionHeading } from '@/components/ui/primitives';
 import { Reveal } from '@/components/ui/Reveal';
 import { CountUp } from '@/components/ui/CountUp';
 import { PageHero } from '@/components/content/PageHero';
+import { ClientLogos } from '@/components/content/ClientLogos';
 import { useTimeline, useStatistics, usePage, useSiteSettings, usePartners } from '@/lib/queries';
 import { useLocalized } from '@/lib/i18nField';
 import aboutAfrica from '@/assets/about-africa.jpg';
@@ -123,6 +124,9 @@ export default function About() {
           </p>
         </Container>
       </Section>
+
+      {/* Clients & partners */}
+      <ClientLogos tone="grey" />
 
       {/* Partners */}
       {partners && partners.length > 0 && (
