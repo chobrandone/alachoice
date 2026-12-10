@@ -4,7 +4,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { CountUp } from '@/components/ui/CountUp';
 import { PageHero } from '@/components/content/PageHero';
 import { ClientLogos } from '@/components/content/ClientLogos';
-import { useTimeline, useStatistics, usePage, useSiteSettings, usePartners } from '@/lib/queries';
+import { useTimeline, useStatistics, usePage, useSiteSettings } from '@/lib/queries';
 import { useLocalized } from '@/lib/i18nField';
 import aboutAfrica from '@/assets/about-africa.jpg';
 import usAfrica from '@/assets/us-africa.webp';
@@ -15,7 +15,6 @@ export default function About() {
   const { data: timeline } = useTimeline();
   const { data: stats } = useStatistics();
   const { data: settings } = useSiteSettings();
-  const { data: partners } = usePartners();
   const whoImage =
     ((settings?.images as Record<string, string> | undefined)?.about_who_image) || usAfrica;
 
@@ -127,29 +126,6 @@ export default function About() {
 
       {/* Clients & partners */}
       <ClientLogos tone="grey" />
-
-      {/* Partners */}
-      {partners && partners.length > 0 && (
-        <Section tone="grey">
-          <Container>
-            <SectionHeading align="center" eyebrow="Our partners" title="Trusted by organizations across two continents" />
-            <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-              {partners.map((p) => {
-                const logo = (
-                  <div className="flex h-28 items-center justify-center rounded-card border border-ala-grey-200 bg-white p-5 shadow-soft transition-shadow hover:shadow-soft-lg">
-                    <img src={p.logo_url ?? ''} alt={p.name} loading="lazy" className="max-h-full max-w-full object-contain" />
-                  </div>
-                );
-                return p.website_url ? (
-                  <a key={p.id} href={p.website_url} target="_blank" rel="noopener noreferrer">{logo}</a>
-                ) : (
-                  <div key={p.id}>{logo}</div>
-                );
-              })}
-            </div>
-          </Container>
-        </Section>
-      )}
     </>
   );
 }
