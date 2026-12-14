@@ -6,11 +6,28 @@ import { createLeadFromSubmission } from './lead.service.js';
 import type { InquiryInput, NewsletterInput, QuoteRequestInput } from '@ala/types';
 
 /**
- * Spam gate: honeypot (`company` must be empty) + Google reCAPTCHA v3.
- * reCAPTCHA is skipped when no secret is configured (see verifyRecaptcha).
+ * Content spam heuristic — a safety net that works even when reCAPTCHA keys are
+ * not configured. It targets the classic contact-form spam signature (a payload
+ * stuffed with links) with thresholds high enough that a genuine business
+ * inquiry — which rarely carries more than one or two URLs — is never caught.
  */
-async function assertHuman(company?: string, token?: string) {
+export function looksLikeSpam(text?: string | null): boolean {
+  if (!text) return false;
+  // BBCode link markup is used almost exclusively by spam bots.
+  if (/\[(url|link)[=\]]/i.test(text)) return true;
+  // Count link-like tokens: full URLs and bare domains.
+  const links = text.match(/\b(?:https?:\/\/|www\.)[^\s<]+|\b[a-z0-9-]+\.(?:com|net|ru|cn|info|biz|xyz|top|online|shop)\b/gi);
+  return (links?.length ?? 0) >= 5;
+}
+
+/**
+ * Spam gate: honeypot (`company` must be empty) + Google reCAPTCHA v3, plus an
+ * optional content check. reCAPTCHA is skipped when no secret is configured
+ * (see verifyRecaptcha), so the content check and honeypot still apply.
+ */
+async function assertHuman(company?: string, token?: string, content?: string | null) {
   if (company && company.trim().length > 0) throw BadRequest('Spam detected');
+  if (looksLikeSpam(content)) throw BadRequest('Your message was flagged as spam. Please remove links and try again.');
   const ok = await verifyRecaptcha(token);
   if (!ok) throw BadRequest('reCAPTCHA verification failed. Please try again.');
 }
@@ -55,7 +72,7 @@ async function sendAutoResponse(name: string, email: string, service: string | n
 }
 
 export async function createInquiry(input: InquiryInput) {
-  await assertHuman(input.company, input.recaptcha_token);
+  await assertHuman(input.company, input.recaptcha_token, input.message);
   const { company: _hp, recaptcha_token: _rc, ...payload } = input;
   const { data, error } = await supabaseAdmin
     .from('inquiries')
@@ -84,7 +101,7 @@ export async function createInquiry(input: InquiryInput) {
 }
 
 export async function createQuote(input: QuoteRequestInput) {
-  await assertHuman(input.company, input.recaptcha_token);
+  await assertHuman(input.company, input.recaptcha_token, input.details);
   const { company: _hp, recaptcha_token: _rc, ...payload } = input;
   const { data, error } = await supabaseAdmin
     .from('quote_requests')
