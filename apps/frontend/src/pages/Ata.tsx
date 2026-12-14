@@ -6,6 +6,7 @@ import { Container, Section } from '@/components/ui/primitives';
 import { Button } from '@/components/ui/Button';
 import { ServiceBody } from '@/components/content/ServiceBody';
 import { PageHero } from '@/components/content/PageHero';
+import { AtaGallery } from '@/components/content/AtaGallery';
 import { usePage } from '@/lib/queries';
 import { useLocalized } from '@/lib/i18nField';
 
@@ -54,6 +55,9 @@ export default function Ata() {
           </div>
         </Container>
       </Section>
+
+      {/* Event photo gallery, tabbed by edition */}
+      <AtaGallery />
 
       {/* B2B Trade Platform hand-off */}
       <Section tone="navy">
