@@ -8,14 +8,14 @@ import { cn } from '@/lib/cn';
  * /public/images/clients, shown in uniform white cards (object-contain) so the
  * mixed backgrounds and aspect ratios read consistently.
  */
-const CLIENTS: { src: string; alt: string; wide?: boolean }[] = [
+const CLIENTS: { src: string; alt: string; wide?: boolean; imgClassName?: string }[] = [
   { src: '/images/clients/client-01.jpg', alt: 'UNESCO & Racines Heritage Foundation', wide: true },
   { src: '/images/clients/client-07.jpg', alt: 'World Bank Group' },
   { src: '/images/clients/iom-onu-migration.png', alt: 'IOM — UN Migration' },
   { src: '/images/clients/usaid.png', alt: 'USAID' },
   { src: '/images/clients/us-embassy-yaounde.png', alt: 'U.S. Embassy Yaoundé' },
   { src: '/images/clients/client-05.png', alt: 'CEDEAO / ECOWAS' },
-  { src: '/images/clients/client-04.jpg', alt: 'AmCham Cameroon' },
+  { src: '/images/clients/client-04.jpg', alt: 'AmCham Cameroon', imgClassName: 'scale-[1.6]' },
   { src: '/images/clients/client-06.png', alt: 'Montgomery County, Maryland' },
   { src: '/images/clients/client-08.png', alt: 'Port Authority of Douala' },
   { src: '/images/clients/wapecc.png', alt: 'West Africa Power and Energy Cooperation Conference (WAPECC)' },
@@ -49,7 +49,7 @@ export function ClientLogos({ tone }: { tone?: 'grey' }) {
                   src={c.src}
                   alt={c.alt}
                   loading="lazy"
-                  className="max-h-full max-w-full object-contain"
+                  className={cn('max-h-full max-w-full object-contain', c.imgClassName)}
                 />
               </div>
             </Reveal>
